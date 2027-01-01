@@ -1,0 +1,87 @@
+====================================================================
+UMKM WA Link Auditor v1.0.0
+Sumber / Source : ./samples/toko-bermasalah.html
+Waktu / Time    : 2027-01-01T11:24:05+07:00
+--------------------------------------------------------------------
+Tautan diperiksa : 13  |  Tautan WhatsApp: 5  |  Email: 3
+Temuan           : 15  (tinggi 4, sedang 10, rendah 1)
+--------------------------------------------------------------------
+ 1. [TINGGI] wa_leading_zero (baris 20)
+    Nomor WhatsApp diawali 0 (format lokal); wa.me membutuhkan kode negara 62
+    Elemen : <a> Pesan via WhatsApp
+    Nilai  : https://wa.me/081234567890
+    Saran  : Ganti dengan https://wa.me/6281234567890
+ 2. [TINGGI] wa_space_in_number (baris 24)
+    Nomor WhatsApp mengandung spasi sehingga tautan bisa gagal dibuka
+    Elemen : <a> Tanya Stok
+    Nilai  : https://wa.me/62 812 3456 7890
+    Saran  : Ganti dengan https://wa.me/6281234567890
+ 3. [TINGGI] wa_nondigit_in_number (baris 25)
+    Nomor WhatsApp mengandung karakter non-digit: '--'
+    Elemen : <a> Chat Admin 2
+    Nilai  : https://api.whatsapp.com/send?phone=0813-2222-3333
+    Saran  : Gunakan hanya digit: https://wa.me/6281322223333
+ 4. [TINGGI] wa_leading_zero (baris 25)
+    Nomor WhatsApp diawali 0 (format lokal); wa.me membutuhkan kode negara 62
+    Elemen : <a> Chat Admin 2
+    Nilai  : https://api.whatsapp.com/send?phone=0813-2222-3333
+    Saran  : Ganti dengan https://wa.me/6281322223333
+ 5. [SEDANG] dead_link_hash (baris 13)
+    Tautan/tombol/ikon mengarah ke '#' (tidak ke mana pun)
+    Elemen : <a> Promo
+    Nilai  : #
+    Saran  : Arahkan ke halaman atau kontak yang benar
+ 6. [SEDANG] dead_link_empty (baris 14)
+    Tautan/tombol dengan href kosong
+    Elemen : <a> Kontak
+    Saran  : Isi href atau hapus elemen
+ 7. [SEDANG] lorem_ipsum (baris 19)
+    Teks dummy 'Lorem ipsum' masih tertinggal
+    Elemen : teks halaman
+    Nilai  : Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    Saran  : Ganti dengan konten asli bisnis
+ 8. [SEDANG] wa_bad_length (baris 27)
+    Panjang nomor WhatsApp tidak wajar (8 digit setelah normalisasi)
+    Elemen : <a> Admin Cabang
+    Nilai  : https://wa.me/62812345
+    Saran  : Periksa kembali nomor tujuan
+ 9. [SEDANG] template_name (baris 31)
+    Nama contoh template 'Alice Ann' masih tertinggal
+    Elemen : teks halaman
+    Nilai  : "Kuenya enak!" - Alice Ann
+    Saran  : Ganti dengan konten asli bisnis
+10. [SEDANG] template_name (baris 33)
+    Nama contoh template 'John Doe' masih tertinggal
+    Elemen : teks halaman
+    Nilai  : John Doe
+    Saran  : Ganti dengan konten asli bisnis
+11. [SEDANG] template_email (baris 34)
+    Email contoh 'first.last@email.com' masih tertinggal
+    Elemen : teks halaman
+    Nilai  : first.last@email.com
+    Saran  : Ganti dengan konten asli bisnis
+12. [SEDANG] bracket_placeholder (baris 40)
+    Placeholder dalam kurung siku (mis. [Alamat Lengkap]) masih tertinggal
+    Elemen : teks halaman
+    Nilai  : Alamat: Jl. [Alamat Lengkap], Surabaya
+    Saran  : Ganti dengan konten asli bisnis
+13. [SEDANG] dead_link_hash (baris 43)
+    Tautan/tombol/ikon mengarah ke '#' (tidak ke mana pun)
+    Elemen : <a> Instagram
+    Nilai  : #
+    Saran  : Arahkan ke halaman atau kontak yang benar
+14. [SEDANG] dead_link_hash (baris 44)
+    Tautan/tombol/ikon mengarah ke '#' (tidak ke mana pun)
+    Elemen : <a> Facebook
+    Nilai  : #
+    Saran  : Arahkan ke halaman atau kontak yang benar
+15. [RENDAH] dead_link_javascript (baris 45)
+    Tautan memakai javascript: sehingga tidak berfungsi tanpa skrip
+    Elemen : <a> Syarat & Ketentuan
+    Nilai  : javascript:void(0)
+    Saran  : Gunakan URL asli sebagai fallback
+--------------------------------------------------------------------
+Email ditemukan: first.last@email.com, hola@tokokuebusari.example, sales@contoh-tanpa-mx.example
+====================================================================
+Laporan HTML: examples/laporan-contoh.html
+Laporan JSON: examples/laporan-contoh.json

@@ -1,0 +1,160 @@
+{
+  "tool": "umkm-wa-link-auditor",
+  "version": "1.0.0",
+  "source": "./samples/toko-bermasalah.html",
+  "audited_at": "2027-01-01T11:24:05+07:00",
+  "stats": {
+    "links_total": 13,
+    "whatsapp_links": 5,
+    "emails_found": 3,
+    "findings_total": 15,
+    "by_severity": {
+      "high": 4,
+      "medium": 10,
+      "low": 1
+    }
+  },
+  "emails": [
+    "first.last@email.com",
+    "hola@tokokuebusari.example",
+    "sales@contoh-tanpa-mx.example"
+  ],
+  "mx": [],
+  "findings": [
+    {
+      "severity": "high",
+      "code": "wa_leading_zero",
+      "message": "Nomor WhatsApp diawali 0 (format lokal); wa.me membutuhkan kode negara 62",
+      "element": "<a> Pesan via WhatsApp",
+      "value": "https://wa.me/081234567890",
+      "line": 20,
+      "suggestion": "Ganti dengan https://wa.me/6281234567890"
+    },
+    {
+      "severity": "high",
+      "code": "wa_space_in_number",
+      "message": "Nomor WhatsApp mengandung spasi sehingga tautan bisa gagal dibuka",
+      "element": "<a> Tanya Stok",
+      "value": "https://wa.me/62 812 3456 7890",
+      "line": 24,
+      "suggestion": "Ganti dengan https://wa.me/6281234567890"
+    },
+    {
+      "severity": "high",
+      "code": "wa_nondigit_in_number",
+      "message": "Nomor WhatsApp mengandung karakter non-digit: '--'",
+      "element": "<a> Chat Admin 2",
+      "value": "https://api.whatsapp.com/send?phone=0813-2222-3333",
+      "line": 25,
+      "suggestion": "Gunakan hanya digit: https://wa.me/6281322223333"
+    },
+    {
+      "severity": "high",
+      "code": "wa_leading_zero",
+      "message": "Nomor WhatsApp diawali 0 (format lokal); wa.me membutuhkan kode negara 62",
+      "element": "<a> Chat Admin 2",
+      "value": "https://api.whatsapp.com/send?phone=0813-2222-3333",
+      "line": 25,
+      "suggestion": "Ganti dengan https://wa.me/6281322223333"
+    },
+    {
+      "severity": "medium",
+      "code": "dead_link_hash",
+      "message": "Tautan/tombol/ikon mengarah ke '#' (tidak ke mana pun)",
+      "element": "<a> Promo",
+      "value": "#",
+      "line": 13,
+      "suggestion": "Arahkan ke halaman atau kontak yang benar"
+    },
+    {
+      "severity": "medium",
+      "code": "dead_link_empty",
+      "message": "Tautan/tombol dengan href kosong",
+      "element": "<a> Kontak",
+      "value": "",
+      "line": 14,
+      "suggestion": "Isi href atau hapus elemen"
+    },
+    {
+      "severity": "medium",
+      "code": "lorem_ipsum",
+      "message": "Teks dummy 'Lorem ipsum' masih tertinggal",
+      "element": "teks halaman",
+      "value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "line": 19,
+      "suggestion": "Ganti dengan konten asli bisnis"
+    },
+    {
+      "severity": "medium",
+      "code": "wa_bad_length",
+      "message": "Panjang nomor WhatsApp tidak wajar (8 digit setelah normalisasi)",
+      "element": "<a> Admin Cabang",
+      "value": "https://wa.me/62812345",
+      "line": 27,
+      "suggestion": "Periksa kembali nomor tujuan"
+    },
+    {
+      "severity": "medium",
+      "code": "template_name",
+      "message": "Nama contoh template 'Alice Ann' masih tertinggal",
+      "element": "teks halaman",
+      "value": "\"Kuenya enak!\" - Alice Ann",
+      "line": 31,
+      "suggestion": "Ganti dengan konten asli bisnis"
+    },
+    {
+      "severity": "medium",
+      "code": "template_name",
+      "message": "Nama contoh template 'John Doe' masih tertinggal",
+      "element": "teks halaman",
+      "value": "John Doe",
+      "line": 33,
+      "suggestion": "Ganti dengan konten asli bisnis"
+    },
+    {
+      "severity": "medium",
+      "code": "template_email",
+      "message": "Email contoh 'first.last@email.com' masih tertinggal",
+      "element": "teks halaman",
+      "value": "first.last@email.com",
+      "line": 34,
+      "suggestion": "Ganti dengan konten asli bisnis"
+    },
+    {
+      "severity": "medium",
+      "code": "bracket_placeholder",
+      "message": "Placeholder dalam kurung siku (mis. [Alamat Lengkap]) masih tertinggal",
+      "element": "teks halaman",
+      "value": "Alamat: Jl. [Alamat Lengkap], Surabaya",
+      "line": 40,
+      "suggestion": "Ganti dengan konten asli bisnis"
+    },
+    {
+      "severity": "medium",
+      "code": "dead_link_hash",
+      "message": "Tautan/tombol/ikon mengarah ke '#' (tidak ke mana pun)",
+      "element": "<a> Instagram",
+      "value": "#",
+      "line": 43,
+      "suggestion": "Arahkan ke halaman atau kontak yang benar"
+    },
+    {
+      "severity": "medium",
+      "code": "dead_link_hash",
+      "message": "Tautan/tombol/ikon mengarah ke '#' (tidak ke mana pun)",
+      "element": "<a> Facebook",
+      "value": "#",
+      "line": 44,
+      "suggestion": "Arahkan ke halaman atau kontak yang benar"
+    },
+    {
+      "severity": "low",
+      "code": "dead_link_javascript",
+      "message": "Tautan memakai javascript: sehingga tidak berfungsi tanpa skrip",
+      "element": "<a> Syarat & Ketentuan",
+      "value": "javascript:void(0)",
+      "line": 45,
+      "suggestion": "Gunakan URL asli sebagai fallback"
+    }
+  ]
+}
